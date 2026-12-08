@@ -1,11 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXUS — A Next-Generation Supercomputer | Georgia Tech</title>
 
-  <!-- Google Fonts: Poppins, Roboto, and Libre Baskerville -->
+  <!-- Primary SEO & Theme Metadata for GitHub Pages -->
+  <meta
+    name="description"
+    content="NEXUS is Georgia Tech's next-generation unified AI and scientific supercomputing platform — interactive notebooks, batch HPC, data-intensive pipelines, and AI-enabled science."
+  />
+  <meta name="theme-color" content="#040812" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="author" content="Georgia Institute of Technology" />
+
+  <!-- Open Graph Social Sharing Metadata -->
+  <meta property="og:title" content="NEXUS — A Next-Generation Supercomputer | Georgia Tech" />
+  <meta
+    property="og:description"
+    content="NEXUS is Georgia Tech's next-generation unified AI and scientific supercomputing platform — interactive notebooks, batch HPC, data-intensive pipelines, and AI-enabled science."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Georgia Tech NEXUS" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEXUS — A Next-Generation Supercomputer | Georgia Tech" />
+  <meta
+    name="twitter:description"
+    content="NEXUS is Georgia Tech's next-generation unified AI and scientific supercomputing platform — interactive notebooks, batch HPC, data-intensive pipelines, and AI-enabled science."
+  />
+
+  <!-- Zero-404 Inline SVG Data-URI Favicon (NEXUS Cyan/Lime Segmented Hexagon Mark) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect width='100' height='100' rx='20' fill='%2302060D'/%3E%3Cpath d='M66 11H31.5L10.5 47.5' stroke='%2333D4F4' stroke-width='7.5'/%3E%3Cpath d='M12 54.5L31.5 89H67.5' stroke='%2333D4F4' stroke-width='7.5'/%3E%3Cpath d='M72.5 14L90 45.5' stroke='%23C5E82B' stroke-width='7.5'/%3E%3Cpath d='M89.5 54.5L72.5 86' stroke='%2312364A' stroke-width='6.5'/%3E%3Cpolygon points='64,25.5 36,25.5 22,50 36,74.5 64,74.5 78,50' stroke='%23FFFFFF' stroke-width='6.8'/%3E%3Ccircle cx='50' cy='50' r='11' stroke='%2333D4F4' stroke-width='6.5'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts Preconnect & Fast Static CDN Swap Delivery -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -38,9 +71,9 @@
             }
           },
           fontFamily: {
-            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
-            roboto: ['Roboto', 'system-ui', 'sans-serif'],
-            serifGt: ['"Libre Baskerville"', 'Georgia', 'serif']
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            roboto: ['Roboto', 'ui-sans-serif', 'system-ui', '-apple-system', 'Arial', 'sans-serif'],
+            serifGt: ['"Libre Baskerville"', 'Georgia', ' Cambria', '"Times New Roman"', 'serif']
           }
         }
       }
@@ -48,14 +81,31 @@
   </script>
 
   <style>
+    /* Tuned metric-compatible fallback font definitions to minimize CLS on Fastly CDN */
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #02060D;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
     /* Base page defaults & custom textures matching the Figma design */
     body {
       background-color: #02060D;
       color: #FFFFFF;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      margin: 0;
     }
 
     /* Callout banner gradient + halftone dot matrix overlay */
@@ -101,9 +151,68 @@
       width: 100%;
       height: 100%;
     }
+
+    /* Accessible visually-hidden-until-focused skip link */
+    .skip-to-main {
+      position: absolute;
+      left: 1rem;
+      top: 0.75rem;
+      z-index: 100;
+      padding: 0.55rem 1rem;
+      border-radius: 0.375rem;
+      background-color: #33D4F4;
+      color: #031018;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transform: translateY(-200%);
+      transition: transform 0.18s ease;
+    }
+    .skip-to-main:focus {
+      transform: translateY(0);
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
   </style>
+
+  <!-- Graceful No-JavaScript Fallback Styling (keeps dark layout & static visual gradients clean if JS/Tailwind CDN is disabled) -->
+  <noscript>
+    <style>
+      .noscript-banner {
+        background-color: #08121E;
+        border-bottom: 1px solid #182C42;
+        color: #B0BAC9;
+        font-size: 12.5px;
+        text-align: center;
+        padding: 8px 16px;
+      }
+      .noscript-canvas-fallback-hero {
+        background: radial-gradient(ellipse at 20% 70%, rgba(197, 232, 43, 0.18), transparent 55%),
+                    radial-gradient(ellipse at 78% 55%, rgba(51, 212, 244, 0.12), transparent 50%);
+      }
+      .noscript-canvas-fallback-racks {
+        background: radial-gradient(circle at 55% 50%, rgba(197, 232, 43, 0.18), transparent 60%);
+      }
+      .noscript-canvas-fallback-hud {
+        background: radial-gradient(circle at 45% 50%, rgba(51, 212, 244, 0.22), transparent 60%);
+      }
+      .noscript-canvas-fallback-globe {
+        background: radial-gradient(ellipse at 50% 100%, rgba(51, 212, 244, 0.22), rgba(2, 6, 13, 0) 65%);
+      }
+    </style>
+  </noscript>
 </head>
 <body class="bg-nexus-bg text-white selection:bg-nexus-cyan selection:text-[#031018]">
+
+  <!-- Keyboard Accessibility Skip Link -->
+  <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+  <noscript>
+    <div class="noscript-banner" role="note">
+      JavaScript is currently disabled — interactive 3D supercomputing visualizations are shown in static ambient mode, while all NEXUS platform and allocation information remains available below.
+    </div>
+  </noscript>
 
   <!-- =====================================================================
        A. TOP INSTITUTIONAL GEORGIA TECH BAR
@@ -113,7 +222,7 @@
       <a
         href="https://www.gatech.edu"
         data-external-label="Georgia Tech Main Portal (gatech.edu)"
-        class="inline-flex items-center gap-2.5 group focus:outline-none"
+        class="inline-flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/90 rounded-sm"
         aria-label="Georgia Tech Home"
       >
         <!-- Interlocking White GT Monogram SVG -->
@@ -139,8 +248,8 @@
   <!-- =====================================================================
        B. HERO SECTION
        ===================================================================== -->
-  <main>
-    <section class="relative w-full bg-nexus-bg overflow-hidden">
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+    <section aria-labelledby="hero-heading" class="relative w-full bg-nexus-bg overflow-hidden">
       <!-- Faint Decorative Background Wireframe Hexagons (matching screenshot placements) -->
       <svg
         class="pointer-events-none select-none absolute inset-0 w-full h-full z-0"
@@ -192,8 +301,8 @@
       </svg>
 
       <!-- 3D Undulating Particle Constellation Wave Canvas across the lower hero -->
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[430px] sm:h-[460px] z-[1]">
-        <canvas id="heroWaveCanvas" class="visual-canvas"></canvas>
+      <div class="noscript-canvas-fallback-hero pointer-events-none absolute inset-x-0 bottom-0 h-[430px] sm:h-[460px] z-[1]" aria-hidden="true">
+        <canvas id="heroWaveCanvas" class="visual-canvas" aria-hidden="true"></canvas>
       </div>
 
       <!-- Hero Foreground Content -->
@@ -286,7 +395,7 @@
         </div>
 
         <!-- H1 Headline -->
-        <h1 class="mt-[26px] mb-[14px] text-[26px] sm:text-[32px] font-semibold tracking-[-0.01em] text-white leading-[1.25]">
+        <h1 id="hero-heading" class="mt-[26px] mb-[14px] text-[26px] sm:text-[32px] font-semibold tracking-[-0.01em] text-white leading-[1.25]">
           A next-generation supercomputer
         </h1>
 
@@ -445,7 +554,7 @@
     <!-- ===================================================================
          D. PLATFORM SECTION — PART 1 ("From first notebook to production run.")
          =================================================================== -->
-    <section id="platform" class="w-full bg-nexus-bg">
+    <section id="platform" aria-labelledby="platform-heading" class="w-full bg-nexus-bg scroll-mt-4">
       <div class="max-w-[1040px] mx-auto px-6 pt-[84px] sm:pt-[104px] pb-[48px] sm:pb-[64px]">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
           <!-- Left Column Copy -->
@@ -453,7 +562,7 @@
             <div class="text-nexus-cyan text-[13px] font-medium mb-[10px]">
               Platform
             </div>
-            <h2 class="text-[32px] sm:text-[40px] leading-[1.18] font-semibold text-white tracking-[-0.015em] mb-[18px]">
+            <h2 id="platform-heading" class="text-[32px] sm:text-[40px] leading-[1.18] font-semibold text-white tracking-[-0.015em] mb-[18px]">
               From first notebook to production run.
             </h2>
             <p class="text-[15px] leading-[1.65] text-[#A8B3C2] font-light mb-[26px] max-w-[440px]">
@@ -469,12 +578,11 @@
           </div>
 
           <!-- Right Column: 3D Wireframe HPC Server Racks Canvas -->
-          <div class="lg:col-span-7 relative h-[300px] sm:h-[360px] w-full">
+          <div class="noscript-canvas-fallback-racks lg:col-span-7 relative h-[300px] sm:h-[360px] w-full" aria-hidden="true">
             <canvas
               id="serverRacksCanvas"
               class="visual-canvas"
-              role="img"
-              aria-label="3D isometric glowing lime wireframe illustration of NEXUS high-performance server racks"
+              aria-hidden="true"
             ></canvas>
           </div>
         </div>
@@ -486,12 +594,11 @@
       <div class="max-w-[1040px] mx-auto px-6 pt-[36px] sm:pt-[56px] pb-[92px] sm:pb-[116px]">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           <!-- Left Column: Futuristic Cyan Holographic HUD & Compute Strata Canvas -->
-          <div class="lg:col-span-5 order-2 lg:order-1 relative h-[320px] sm:h-[380px] w-full">
+          <div class="noscript-canvas-fallback-hud lg:col-span-5 order-2 lg:order-1 relative h-[320px] sm:h-[380px] w-full" aria-hidden="true">
             <canvas
               id="hudComputeCanvas"
               class="visual-canvas"
-              role="img"
-              aria-label="Futuristic cyan holographic radial ring intersecting translucent compute nodes"
+              aria-hidden="true"
             ></canvas>
           </div>
 
@@ -635,14 +742,14 @@
     <!-- ===================================================================
          F. ALLOCATIONS SECTION ("Get access to NEXUS")
          =================================================================== -->
-    <section id="allocations" class="w-full bg-nexus-bg relative">
+    <section id="allocations" aria-labelledby="allocations-heading" class="w-full bg-nexus-bg relative scroll-mt-4">
       <div class="max-w-[1000px] mx-auto px-6 pt-[84px] sm:pt-[96px]">
         <!-- Intro Header -->
         <div class="max-w-[700px]">
           <div class="text-nexus-cyan text-[13px] font-medium mb-[10px]">
             Allocations
           </div>
-          <h2 class="text-[32px] sm:text-[40px] font-semibold text-white tracking-[-0.015em] leading-[1.18] mb-[18px]">
+          <h2 id="allocations-heading" class="text-[32px] sm:text-[40px] font-semibold text-white tracking-[-0.015em] leading-[1.18] mb-[18px]">
             Get access to NEXUS
           </h2>
           <p class="text-[15px] leading-[1.66] text-nexus-lead font-light mb-[16px]">
@@ -793,8 +900,8 @@
     <!-- ===================================================================
          G. BOTTOM 3D NETWORK GLOBE HORIZON SECTION
          =================================================================== -->
-    <section aria-label="Global Research Network Visualization" class="w-full h-[310px] sm:h-[380px] mt-[44px] sm:mt-[56px] relative overflow-hidden bg-nexus-bg">
-      <canvas id="globeCanvas" class="visual-canvas"></canvas>
+    <section aria-hidden="true" class="noscript-canvas-fallback-globe w-full h-[310px] sm:h-[380px] mt-[44px] sm:mt-[56px] relative overflow-hidden bg-nexus-bg">
+      <canvas id="globeCanvas" class="visual-canvas" aria-hidden="true"></canvas>
     </section>
   </main>
 
@@ -934,24 +1041,44 @@
     (function () {
       'use strict';
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = reducedMotionQuery.matches;
 
       /**
        * Helper: Configures a canvas for crisp Retina / devicePixelRatio rendering
-       * and returns its CSS pixel dimensions.
+       * capped at <= 2x for smooth GitHub Pages performance across mobile & 4K displays.
+       * Caches layout metrics until invalidated by resize/ResizeObserver.
        */
+      const canvasMetricsCache = new WeakMap();
+
+      function invalidateCanvasMetrics(canvas) {
+        if (canvas) {
+          canvasMetricsCache.delete(canvas);
+        }
+      }
+
       function setupHiDPICanvas(canvas) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        const width = Math.max(1, Math.floor(rect.width));
-        const height = Math.max(1, Math.floor(rect.height));
-        if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
+        let cached = canvasMetricsCache.get(canvas);
+
+        if (!cached || cached.dpr !== dpr) {
+          const rect = canvas.getBoundingClientRect();
+          const width = Math.max(1, Math.floor(rect.width));
+          const height = Math.max(1, Math.floor(rect.height));
+          const targetW = Math.floor(width * dpr);
+          const targetH = Math.floor(height * dpr);
+
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+          const ctx = canvas.getContext('2d');
+          cached = { ctx, width, height, dpr };
+          canvasMetricsCache.set(canvas, cached);
         }
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { ctx, width, height };
+
+        cached.ctx.setTransform(cached.dpr, 0, 0, cached.dpr, 0, 0);
+        return { ctx: cached.ctx, width: cached.width, height: cached.height };
       }
 
       /* ===================================================================
@@ -1783,47 +1910,200 @@
       }
 
       /* ===================================================================
-         5. ANIMATION LOOP & RESIZE COORDINATOR
+         5. VIEWPORT-GATED ANIMATION LOOP, TAB VISIBILITY & RESIZE OBSERVER
          =================================================================== */
       function startVisuals() {
-        const renderHero = initHeroWave();
-        const renderRacks = initServerRacks();
-        const renderHud = initHudCompute();
-        const renderGlobe = initNetworkGlobe();
+        const visualEntries = [
+          { id: 'heroWaveCanvas', init: initHeroWave },
+          { id: 'serverRacksCanvas', init: initServerRacks },
+          { id: 'hudComputeCanvas', init: initHudCompute },
+          { id: 'globeCanvas', init: initNetworkGlobe }
+        ]
+          .map((item) => {
+            const canvas = document.getElementById(item.id);
+            const render = item.init();
+            return canvas && render
+              ? { id: item.id, canvas, render, isVisible: true }
+              : null;
+          })
+          .filter(Boolean);
 
-        function drawAll(now) {
-          if (renderHero) renderHero(now);
-          if (renderRacks) renderRacks(now);
-          if (renderHud) renderHud(now);
-          if (renderGlobe) renderGlobe(now);
-        }
+        let rafId = null;
+        let isDocumentHidden = document.hidden;
 
-        // Initial draw
-        drawAll(performance.now());
-
-        if (!prefersReducedMotion) {
-          function loop(now) {
-            drawAll(now);
-            requestAnimationFrame(loop);
+        function renderStaticAll(timestamp) {
+          for (let i = 0; i < visualEntries.length; i++) {
+            visualEntries[i].render(timestamp);
           }
-          requestAnimationFrame(loop);
         }
 
-        window.addEventListener('resize', () => {
-          drawAll(performance.now());
+        function hasAnyVisibleCanvas() {
+          for (let i = 0; i < visualEntries.length; i++) {
+            if (visualEntries[i].isVisible) return true;
+          }
+          return false;
+        }
+
+        function tick(now) {
+          rafId = null;
+          if (prefersReducedMotion || isDocumentHidden || !hasAnyVisibleCanvas()) {
+            return;
+          }
+
+          for (let i = 0; i < visualEntries.length; i++) {
+            if (visualEntries[i].isVisible) {
+              visualEntries[i].render(now);
+            }
+          }
+
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function ensureLoopRunning() {
+          if (
+            rafId === null &&
+            !prefersReducedMotion &&
+            !isDocumentHidden &&
+            hasAnyVisibleCanvas()
+          ) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        // Initial crisp high-DPI frame for all 4 canvases immediately on load
+        renderStaticAll(performance.now());
+
+        // IntersectionObserver: only animate canvases currently in or near the viewport
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (let i = 0; i < entries.length; i++) {
+                const entry = entries[i];
+                const match = visualEntries.find((v) => v.canvas === entry.target);
+                if (match) {
+                  match.isVisible = entry.isIntersecting;
+                  if (match.isVisible && prefersReducedMotion) {
+                    match.render(performance.now());
+                  }
+                }
+              }
+              if (hasAnyVisibleCanvas()) {
+                ensureLoopRunning();
+              } else {
+                stopLoop();
+              }
+            },
+            { root: null, rootMargin: '160px 0px', threshold: 0.01 }
+          );
+
+          visualEntries.forEach((v) => io.observe(v.canvas));
+        }
+
+        // Pause animation frames when browser tab is hidden to save battery/CPU
+        document.addEventListener('visibilitychange', () => {
+          isDocumentHidden = document.hidden;
+          if (isDocumentHidden) {
+            stopLoop();
+          } else if (prefersReducedMotion) {
+            renderStaticAll(performance.now());
+          } else {
+            ensureLoopRunning();
+          }
         });
+
+        // Respect dynamic changes to OS prefers-reduced-motion setting
+        const handleMotionChange = (e) => {
+          prefersReducedMotion = e.matches;
+          if (prefersReducedMotion) {
+            stopLoop();
+            renderStaticAll(performance.now());
+          } else {
+            ensureLoopRunning();
+          }
+        };
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', handleMotionChange);
+        } else if (typeof reducedMotionQuery.addListener === 'function') {
+          reducedMotionQuery.addListener(handleMotionChange);
+        }
+
+        // Debounced resize & ResizeObserver handling
+        let resizeTimer = null;
+        function scheduleResizeRedraw(targetCanvas) {
+          if (targetCanvas) {
+            invalidateCanvasMetrics(targetCanvas);
+          } else {
+            visualEntries.forEach((v) => invalidateCanvasMetrics(v.canvas));
+          }
+
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            visualEntries.forEach((v) => invalidateCanvasMetrics(v.canvas));
+            renderStaticAll(performance.now());
+            ensureLoopRunning();
+          }, 90);
+        }
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver((entries) => {
+            for (let i = 0; i < entries.length; i++) {
+              invalidateCanvasMetrics(entries[i].target);
+            }
+            scheduleResizeRedraw();
+          });
+          visualEntries.forEach((v) => ro.observe(v.canvas));
+        }
+
+        window.addEventListener('resize', () => scheduleResizeRedraw(), { passive: true });
+
+        // Kick off loop if motion is enabled
+        ensureLoopRunning();
       }
 
       /* ===================================================================
-         6. EXTERNAL PORTAL LINK PREVIEW TOAST (NO ALERT() CALLS)
+         6. SMOOTH INTERNAL ANCHOR SCROLLING & EXTERNAL PORTAL PREVIEW TOAST
          =================================================================== */
       function initInteractiveLinks() {
         const toast = document.getElementById('nexusToast');
         const toastMsg = document.getElementById('nexusToastMsg');
         let hideTimer = null;
 
+        // Smooth internal section anchor navigation ("Get access" -> #allocations, "Learn more" -> #platform, Skip link -> #main-content)
+        document.querySelectorAll('a[href^="#"]:not([data-external-label])').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const hash = anchor.getAttribute('href');
+            if (!hash || hash === '#') return;
+            const target = document.querySelector(hash);
+            if (!target) return;
+
+            e.preventDefault();
+            target.scrollIntoView({
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+              block: 'start'
+            });
+
+            if (history.pushState) {
+              history.pushState(null, '', hash);
+            }
+          });
+        });
+
+        // External / Portal destination preview toast (when href is a placeholder #hash)
         document.querySelectorAll('[data-external-label]').forEach((link) => {
           link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href') || '';
+            // If you later replace a placeholder #hash with a live https:// production URL, allow real navigation unless kept as a demo preview
+            if (!href.startsWith('#') && !href.includes('gatech.edu')) {
+              return;
+            }
             e.preventDefault();
             const label = link.getAttribute('data-external-label');
             if (!toast || !toastMsg) return;
