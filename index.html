@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — A Next-Generation Supercomputer | Georgia Tech</title>
+
+  <!-- Google Fonts: Poppins, Roboto, and Libre Baskerville -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nexus: {
+              bg: '#02060D',
+              partners: '#070E18',
+              card: '#080E18',
+              cardBorder: '#182334',
+              btnDark: '#101722',
+              btnBorder: '#263244',
+              btnHover: '#182232',
+              cyan: '#33D4F4',
+              cyanHover: '#5CE0FA',
+              lime: '#C5E82B',
+              lead: '#B0BAC9',
+              muted: '#94A0B2',
+              gtGold: '#AD9C65',
+              gtGoldBorder: '#C8B77E'
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+            roboto: ['Roboto', 'system-ui', 'sans-serif'],
+            serifGt: ['"Libre Baskerville"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base page defaults & custom textures matching the Figma design */
+    body {
+      background-color: #02060D;
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Callout banner gradient + halftone dot matrix overlay */
+    .quickstart-banner {
+      background: linear-gradient(
+        100deg,
+        #35D5F5 0%,
+        #2BBDDDF2 34%,
+        #13657B 66%,
+        #07202B 88%,
+        #051119 100%
+      );
+      position: relative;
+    }
+
+    .quickstart-dots {
+      background-image: radial-gradient(rgba(53, 213, 245, 0.28) 1.35px, transparent 1.35px);
+      background-size: 8px 8px;
+      mask-image: linear-gradient(95deg, transparent 16%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0.95) 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(95deg, transparent 16%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0.95) 82%, transparent 100%);
+    }
+
+    .quickstart-dots-dark {
+      background-image: radial-gradient(rgba(3, 18, 26, 0.22) 1.25px, transparent 1.25px);
+      background-size: 7px 7px;
+      mask-image: radial-gradient(ellipse at 52% 85%, rgba(0, 0, 0, 0.9) 0%, transparent 65%);
+      -webkit-mask-image: radial-gradient(ellipse at 52% 85%, rgba(0, 0, 0, 0.9) 0%, transparent 65%);
+    }
+
+    /* Subtle hover glow on pathway cards */
+    .pathway-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pathway-card:hover {
+      transform: translateY(-2px);
+      border-color: #283B57;
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.75), 0 0 24px -10px rgba(51, 212, 244, 0.14);
+    }
+
+    /* Responsive canvas blocks */
+    canvas.visual-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-nexus-bg text-white selection:bg-nexus-cyan selection:text-[#031018]">
+
+  <!-- =====================================================================
+       A. TOP INSTITUTIONAL GEORGIA TECH BAR
+       ===================================================================== -->
+  <header class="w-full h-[48px] bg-nexus-gtGold flex items-center relative z-30">
+    <div class="w-full max-w-[1080px] mx-auto px-6 flex items-center">
+      <a
+        href="https://www.gatech.edu"
+        data-external-label="Georgia Tech Main Portal (gatech.edu)"
+        class="inline-flex items-center gap-2.5 group focus:outline-none"
+        aria-label="Georgia Tech Home"
+      >
+        <!-- Interlocking White GT Monogram SVG -->
+        <svg class="h-[26px] w-auto shrink-0 transition-opacity group-hover:opacity-90" viewBox="0 0 74 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Classic GT Interlocking G and T -->
+          <path
+            d="M25.6 5.5C13.4 5.5 4.5 13.3 4.5 23.6C4.5 34.1 13.2 41.5 25.4 41.5C33.8 41.5 40.3 38.1 43.2 32.3V21.4H24.6V27.6H34.5C33.1 31.9 29.8 34.3 25.1 34.3C17.8 34.3 13.3 29.8 13.3 23.5C13.3 17.1 17.9 12.7 25.3 12.7C29.9 12.7 33.4 14.5 35.2 17.6L42.8 14.2C39.6 8.6 33.5 5.5 25.6 5.5Z"
+            fill="#FFFFFF"
+          />
+          <!-- Serif slabs & T crossbar interlocking -->
+          <path
+            d="M36.5 14.2H69.5V22.8H63.8V19.9H56.4V36.8H60.2V41.5H45.6V36.8H49.2V19.9H42.2V22.8H36.5V14.2Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+        <span class="font-serifGt font-bold text-[18.5px] tracking-[-0.01em] text-white leading-none pt-0.5">
+          Georgia Tech<span class="text-white">.</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       B. HERO SECTION
+       ===================================================================== -->
+  <main>
+    <section class="relative w-full bg-nexus-bg overflow-hidden">
+      <!-- Faint Decorative Background Wireframe Hexagons (matching screenshot placements) -->
+      <svg
+        class="pointer-events-none select-none absolute inset-0 w-full h-full z-0"
+        viewBox="0 0 1440 760"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <!-- Upper center-left faint hexagon -->
+        <polygon
+          points="478,24 500,37 500,62 478,75 456,62 456,37"
+          stroke="rgba(197, 232, 43, 0.11)"
+          stroke-width="1"
+        />
+        <!-- Upper right cluster of two hexagons -->
+        <polygon
+          points="940,12 978,34 978,78 940,100 902,78 902,34"
+          stroke="rgba(197, 232, 43, 0.10)"
+          stroke-width="1"
+        />
+        <polygon
+          points="985,54 1022,75 1022,118 985,139 948,118 948,75"
+          stroke="rgba(197, 232, 43, 0.08)"
+          stroke-width="1"
+        />
+        <!-- Center subtle small hexagon near text right -->
+        <polygon
+          points="755,175 776,187 776,211 755,223 734,211 734,187"
+          stroke="rgba(197, 232, 43, 0.07)"
+          stroke-width="1"
+        />
+        <!-- Lower-left faint hexagon below wave -->
+        <polygon
+          points="265,650 302,672 302,716 265,738 228,716 228,672"
+          stroke="rgba(197, 232, 43, 0.08)"
+          stroke-width="1"
+        />
+        <!-- Lower-right larger overlapping hexagons below wave -->
+        <polygon
+          points="1188,582 1244,614 1244,678 1188,710 1132,678 1132,614"
+          stroke="rgba(197, 232, 43, 0.12)"
+          stroke-width="1"
+        />
+        <polygon
+          points="1152,650 1196,675 1196,725 1152,750 1108,725 1108,675"
+          stroke="rgba(51, 212, 244, 0.07)"
+          stroke-width="1"
+        />
+      </svg>
+
+      <!-- 3D Undulating Particle Constellation Wave Canvas across the lower hero -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[430px] sm:h-[460px] z-[1]">
+        <canvas id="heroWaveCanvas" class="visual-canvas"></canvas>
+      </div>
+
+      <!-- Hero Foreground Content -->
+      <div class="relative z-10 max-w-[1040px] mx-auto px-6 pt-[76px] sm:pt-[92px] pb-[230px] sm:pb-[265px]">
+        <!-- NEXUS Brand Lockup -->
+        <div class="flex items-center gap-4 sm:gap-[22px]">
+          <!-- Concentric Segmented Hexagon Emblem -->
+          <svg
+            class="w-[58px] h-[58px] sm:w-[76px] sm:h-[76px] shrink-0"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Outer Left & Top Cyan Chevron Arc -->
+            <path
+              d="M66 9.5H31.5L9.5 47.5"
+              stroke="#33D4F4"
+              stroke-width="7.5"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            />
+            <!-- Outer Bottom-Left & Bottom Cyan Segment -->
+            <path
+              d="M11.5 54.5L31.5 90.5H67.5"
+              stroke="#33D4F4"
+              stroke-width="7.5"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            />
+            <!-- Outer Top-Right Lime Accent Segment -->
+            <path
+              d="M72.5 12.5L91 45.5"
+              stroke="#C5E82B"
+              stroke-width="7.5"
+              stroke-linecap="butt"
+            />
+            <!-- Outer Bottom-Right Subtle Dark-Cyan Segment -->
+            <path
+              d="M90.5 54.5L72.5 87.5"
+              stroke="#12364A"
+              stroke-width="6.5"
+              stroke-linecap="butt"
+            />
+            <!-- Inner Crisp White Hexagon -->
+            <polygon
+              points="64.5,24.5 35.5,24.5 21,50 35.5,75.5 64.5,75.5 79,50"
+              stroke="#FFFFFF"
+              stroke-width="7"
+              stroke-linejoin="miter"
+            />
+            <!-- Center Cyan Core Ring -->
+            <circle
+              cx="50"
+              cy="50"
+              r="11.5"
+              stroke="#33D4F4"
+              stroke-width="6.8"
+            />
+          </svg>
+
+          <!-- NEXUS Wordmark with Bicolored Lime/White 'X' -->
+          <svg
+            class="h-[42px] sm:h-[56px] w-auto"
+            viewBox="0 0 366 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="NEXUS"
+          >
+            <!-- N -->
+            <path d="M4 58V6H14.8L38.2 40.8V6H49.2V58H38.6L15 22.9V58H4Z" fill="#FFFFFF" />
+            <!-- E -->
+            <path d="M77 58V6H116.5V15.4H88.2V27.1H113.4V36.3H88.2V48.6H117.2V58H77Z" fill="#FFFFFF" />
+            <!-- X: Bottom-Left to Top-Right White Diagonal -->
+            <polygon points="141.5,58 176.5,6 189.2,6 154.2,58" fill="#FFFFFF" />
+            <!-- X: Top-Left to Bottom-Right Vivid Lime Diagonal -->
+            <polygon points="141.8,6 154.6,6 189.4,58 176.6,58" fill="#C5E82B" />
+            <!-- U -->
+            <path
+              d="M214.5 6H225.8V36.8C225.8 44.3 230.2 48.8 237.6 48.8C245 48.8 249.4 44.3 249.4 36.8V6H260.7V37.1C260.7 50.6 251.5 59 237.6 59C223.7 59 214.5 50.6 214.5 37.1V6Z"
+              fill="#FFFFFF"
+            />
+            <!-- S -->
+            <path
+              d="M307.6 59C295.4 59 286.6 53.2 286 43.2H297.6C298.3 47.5 302.1 49.9 307.9 49.9C313.8 49.9 317.4 47.4 317.4 43.6C317.4 39.8 314.1 38.2 305.5 36.2C294.4 33.7 287.5 30.1 287.5 20.6C287.5 11.4 295.4 5.2 307.1 5.2C318.8 5.2 326.8 11.1 327.5 20.4H316.1C315.4 16.5 312.1 14.2 306.9 14.2C301.8 14.2 298.6 16.4 298.6 20C298.6 23.6 301.8 25.2 310.1 27.1C321.4 29.7 328.8 33.2 328.8 43.1C328.8 52.8 320.5 59 307.6 59Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+        </div>
+
+        <!-- H1 Headline -->
+        <h1 class="mt-[26px] mb-[14px] text-[26px] sm:text-[32px] font-semibold tracking-[-0.01em] text-white leading-[1.25]">
+          A next-generation supercomputer
+        </h1>
+
+        <!-- Lead Paragraph -->
+        <p class="max-w-[560px] text-[15px] sm:text-[15.5px] leading-[1.65] text-nexus-lead font-light">
+          Nexus is a unified AI and scientific computing platform. Interactive notebooks, batch HPC, data-intensive pipelines and AI-enabled science — one identity, one filesystem, one workflow.
+        </p>
+
+        <!-- CTA Button Row -->
+        <div class="mt-[28px] flex flex-wrap items-center gap-[12px]">
+          <a
+            href="#portal"
+            data-external-label="NEXUS Interactive Computing Portal"
+            class="inline-flex items-center gap-2 bg-nexus-cyan hover:bg-nexus-cyanHover text-[#031018] font-semibold text-[13px] px-[16px] py-[10px] rounded-[6px] transition-all shadow-[0_0_20px_rgba(51,212,244,0.22)]"
+          >
+            <span>Go to the NEXUS Portal</span>
+            <!-- External Link Square-Arrow Icon -->
+            <svg class="w-[14px] h-[14px]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.5 8.8V12.8C12.5 13.35 12.05 13.8 11.5 13.8H3.2C2.65 13.8 2.2 13.35 2.2 12.8V4.5C2.2 3.95 2.65 3.5 3.2 3.5H7.2" stroke="#031018" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M9.8 2.2H13.8V6.2" stroke="#031018" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13.6 2.4L7.5 8.5" stroke="#031018" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </a>
+
+          <a
+            href="#allocations"
+            class="inline-flex items-center justify-center bg-nexus-btnDark hover:bg-nexus-btnHover border border-nexus-btnBorder text-white font-medium text-[13px] px-[16px] py-[10px] rounded-[6px] transition-colors"
+          >
+            Get access
+          </a>
+
+          <a
+            href="#platform"
+            class="inline-flex items-center justify-center bg-nexus-btnDark hover:bg-nexus-btnHover border border-nexus-btnBorder text-white font-medium text-[13px] px-[16px] py-[10px] rounded-[6px] transition-colors"
+          >
+            Learn more
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         C. PARTNERS BAR
+         =================================================================== -->
+    <section aria-label="Partners" class="w-full bg-nexus-partners border-y border-[#0F1926] py-[32px] px-6 relative z-10">
+      <div class="max-w-[900px] mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-8 sm:gap-9">
+        <!-- Label -->
+        <span class="text-nexus-cyan text-[13px] font-medium tracking-[0.01em]">
+          Partners
+        </span>
+
+        <!-- 1. Georgia Tech Stacked Logo -->
+        <div class="flex flex-col items-center opacity-95 hover:opacity-100 transition-opacity" title="Georgia Institute of Technology">
+          <svg class="h-[40px] w-auto" viewBox="0 0 88 58" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Georgia Tech">
+            <!-- Gold GT Monogram -->
+            <path
+              d="M34.2 3.5C24.8 3.5 18 9.4 18 17.3C18 25.3 24.7 31 34 31C40.4 31 45.4 28.4 47.6 24V15.6H33.4V20.4H41C39.9 23.7 37.4 25.5 33.8 25.5C28.2 25.5 24.8 22.1 24.8 17.2C24.8 12.3 28.3 9 34 9C37.5 9 40.2 10.4 41.6 12.7L47.3 10.1C44.9 5.9 40.2 3.5 34.2 3.5Z"
+              fill="#B3A369"
+            />
+            <path
+              d="M42.5 10.1H67.8V16.7H63.4V14.5H57.7V27.4H60.6V31H49.5V27.4H52.2V14.5H46.9V16.7H42.5V10.1Z"
+              fill="#B3A369"
+            />
+            <!-- Stacked White Serif Text -->
+            <text x="44" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Libre Baskerville, Georgia, serif" font-weight="700" font-size="10.5">Georgia</text>
+            <text x="44" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Libre Baskerville, Georgia, serif" font-weight="700" font-size="10.5">Tech</text>
+          </svg>
+        </div>
+
+        <!-- 2. Illinois | NCSA Logo -->
+        <div class="flex items-center opacity-95 hover:opacity-100 transition-opacity" title="National Center for Supercomputing Applications (NCSA)">
+          <svg class="h-[26px] w-auto" viewBox="0 0 116 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illinois NCSA">
+            <!-- Block I in Illinois Orange -->
+            <path
+              d="M3 5H17V9.5H13.3V22.5H17V27H3V22.5H6.7V9.5H3V5Z"
+              fill="#FF5F05"
+            />
+            <path
+              d="M3.5 5.5H16.5V9H12.8V23H16.5V26.5H3.5V23H7.2V9H3.5V5.5Z"
+              stroke="#13294B"
+              stroke-width="0.6"
+            />
+            <!-- Divider -->
+            <line x1="27.5" y1="4" x2="27.5" y2="28" stroke="#465366" stroke-width="1.2" />
+            <!-- NCSA Bold Wordmark -->
+            <text x="37" y="23" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="20" letter-spacing="0.03em">NCSA</text>
+          </svg>
+        </div>
+
+        <!-- 3. U.S. National Science Foundation (NSF) Emblem -->
+        <div class="flex items-center opacity-95 hover:opacity-100 transition-opacity" title="U.S. National Science Foundation">
+          <svg class="h-[42px] w-[42px]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NSF">
+            <!-- Golden Gear/Compass Starburst Points -->
+            <g fill="#C99A2C">
+              <polygon points="32,2 35.5,11 28.5,11" />
+              <polygon points="32,62 35.5,53 28.5,53" />
+              <polygon points="2,32 11,35.5 11,28.5" />
+              <polygon points="62,32 53,35.5 53,28.5" />
+              <polygon points="10.8,10.8 19.5,14.5 14.5,19.5" />
+              <polygon points="53.2,53.2 44.5,49.5 49.5,44.5" />
+              <polygon points="53.2,10.8 49.5,19.5 44.5,14.5" />
+              <polygon points="10.8,53.2 14.5,44.5 19.5,49.5" />
+              <!-- Secondary Gear Teeth -->
+              <polygon points="21,4.2 25.5,12 19.5,13.8" />
+              <polygon points="43,4.2 44.5,13.8 38.5,12" />
+              <polygon points="59.8,21 52,25.5 50.2,19.5" />
+              <polygon points="59.8,43 50.2,44.5 52,38.5" />
+              <polygon points="43,59.8 38.5,52 44.5,50.2" />
+              <polygon points="21,59.8 19.5,50.2 25.5,52" />
+              <polygon points="4.2,43 12,38.5 13.8,44.5" />
+              <polygon points="4.2,21 13.8,19.5 12,25.5" />
+            </g>
+            <!-- Outer Gold Ring & Stylized People Dot Ring -->
+            <circle cx="32" cy="32" r="22.5" stroke="#DDA938" stroke-width="2.4" fill="#103C78" />
+            <circle cx="32" cy="32" r="19.2" stroke="#F0C75E" stroke-width="1" stroke-dasharray="2.4 2.6" />
+            <!-- Inner Royal Blue Globe Core -->
+            <circle cx="32" cy="32" r="16.8" fill="#164B96" />
+            <!-- Crisp White NSF Letters -->
+            <text
+              x="32"
+              y="36.5"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Libre Baskerville, Georgia, serif"
+              font-weight="700"
+              font-size="12.5"
+              letter-spacing="0.03em"
+            >NSF</text>
+          </svg>
+        </div>
+
+        <!-- 4. ACCESS Allocations Ecosystem Logo -->
+        <div class="flex items-center opacity-95 hover:opacity-100 transition-opacity" title="ACCESS">
+          <svg class="h-[28px] w-auto" viewBox="0 0 156 34" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCESS">
+            <!-- Multi-color Geometric Arrow Burst -->
+            <polygon points="10,18 25,6 22,15" fill="#F5B400" />
+            <polygon points="4,24 19,14 15,22" fill="#F59E0B" />
+            <polygon points="15,21 29,9 26,23" fill="#EA4335" />
+            <polygon points="11,28 22,20 19,30" fill="#FBBC05" />
+            <polygon points="21,23 32,14 29,28" fill="#189AB4" />
+            <!-- Bold Teal-Cyan ACCESS Wordmark -->
+            <text
+              x="36"
+              y="25"
+              fill="#20A7B8"
+              font-family="Poppins, sans-serif"
+              font-weight="700"
+              font-size="22.5"
+              letter-spacing="0.04em"
+            >ACCESS</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         D. PLATFORM SECTION — PART 1 ("From first notebook to production run.")
+         =================================================================== -->
+    <section id="platform" class="w-full bg-nexus-bg">
+      <div class="max-w-[1040px] mx-auto px-6 pt-[84px] sm:pt-[104px] pb-[48px] sm:pb-[64px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+          <!-- Left Column Copy -->
+          <div class="lg:col-span-5">
+            <div class="text-nexus-cyan text-[13px] font-medium mb-[10px]">
+              Platform
+            </div>
+            <h2 class="text-[32px] sm:text-[40px] leading-[1.18] font-semibold text-white tracking-[-0.015em] mb-[18px]">
+              From first notebook to production run.
+            </h2>
+            <p class="text-[15px] leading-[1.65] text-[#A8B3C2] font-light mb-[26px] max-w-[440px]">
+              Nexus is an HPC system with AI and interactive computing designed in from the start, not bolted on. Work the way your research works.
+            </p>
+            <a
+              href="#docs"
+              data-external-label="NEXUS User Guide & Technical Documentation"
+              class="inline-flex items-center justify-center bg-nexus-btnDark hover:bg-nexus-btnHover border border-nexus-btnBorder text-white font-medium text-[13px] px-[16px] py-[10px] rounded-[6px] transition-colors"
+            >
+              Read the docs
+            </a>
+          </div>
+
+          <!-- Right Column: 3D Wireframe HPC Server Racks Canvas -->
+          <div class="lg:col-span-7 relative h-[300px] sm:h-[360px] w-full">
+            <canvas
+              id="serverRacksCanvas"
+              class="visual-canvas"
+              role="img"
+              aria-label="3D isometric glowing lime wireframe illustration of NEXUS high-performance server racks"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           E. PLATFORM SECTION — PART 2 ("Built for how you work")
+           ================================================================= -->
+      <div class="max-w-[1040px] mx-auto px-6 pt-[36px] sm:pt-[56px] pb-[92px] sm:pb-[116px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+          <!-- Left Column: Futuristic Cyan Holographic HUD & Compute Strata Canvas -->
+          <div class="lg:col-span-5 order-2 lg:order-1 relative h-[320px] sm:h-[380px] w-full">
+            <canvas
+              id="hudComputeCanvas"
+              class="visual-canvas"
+              role="img"
+              aria-label="Futuristic cyan holographic radial ring intersecting translucent compute nodes"
+            ></canvas>
+          </div>
+
+          <!-- Right Column: Heading + 2x3 Feature Grid -->
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <h2 class="text-[26px] sm:text-[30px] font-semibold text-white tracking-[-0.01em] mb-[12px]">
+              Built for how you work
+            </h2>
+            <p class="text-[14.5px] leading-[1.62] text-[#A8B3C2] font-light mb-[34px] max-w-[540px]">
+              Stop stitching together logins, filesystems and job scripts. Nexus keeps data, software and researcher workflows connected end to end.
+            </p>
+
+            <!-- 2x3 Features Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-[30px] gap-y-[26px]">
+              <!-- Feature 1: Interactive computing -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Rocket SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M11.8 3.6C14.2 2.4 16.8 2.5 17.4 2.6C17.5 3.2 17.6 5.8 16.4 8.2C15.1 10.8 12.6 12.8 10.6 14.1L5.9 9.4C7.2 7.4 9.2 4.9 11.8 3.6Z" stroke="#33D4F4" stroke-width="1.4" stroke-linejoin="round" />
+                    <circle cx="13.2" cy="6.8" r="1.2" fill="#33D4F4" />
+                    <path d="M5.9 9.4L3.2 10.2L4.2 12.4M10.6 14.1L9.8 16.8L7.6 15.8" stroke="#33D4F4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4.5 15.5C3.6 16.4 2.6 16.6 2.6 16.6C2.6 16.6 2.8 15.6 3.7 14.7" stroke="#33D4F4" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Interactive computing
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    Jupyter and VS Code sessions on GPU nodes. Develop, debug, and visualize where the data lives.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 2: Checkpoint & restart -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Rocket SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M11.8 3.6C14.2 2.4 16.8 2.5 17.4 2.6C17.5 3.2 17.6 5.8 16.4 8.2C15.1 10.8 12.6 12.8 10.6 14.1L5.9 9.4C7.2 7.4 9.2 4.9 11.8 3.6Z" stroke="#33D4F4" stroke-width="1.4" stroke-linejoin="round" />
+                    <circle cx="13.2" cy="6.8" r="1.2" fill="#33D4F4" />
+                    <path d="M5.9 9.4L3.2 10.2L4.2 12.4M10.6 14.1L9.8 16.8L7.6 15.8" stroke="#33D4F4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4.5 15.5C3.6 16.4 2.6 16.6 2.6 16.6C2.6 16.6 2.8 15.6 3.7 14.7" stroke="#33D4F4" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Checkpoint &amp; restart
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    Long training runs survive maintenance windows and preemption: checkpoint, requeue, resume.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 3: Batch at scale -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Bar Chart in Square SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="2.5" stroke="#33D4F4" stroke-width="1.4" />
+                    <path d="M6.8 13.6V10.4M10 13.6V6.8M13.2 13.6V8.8" stroke="#33D4F4" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Batch at scale
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    Slurm scheduling from a single GPU to full multi-node DGX jobs, with GPU-aware partitions and fair-share allocation.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 4: Data movement -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Bar Chart in Square SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="2.5" stroke="#33D4F4" stroke-width="1.4" />
+                    <path d="M6.8 13.6V10.4M10 13.6V6.8M13.2 13.6V8.8" stroke="#33D4F4" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Data movement
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    High-throughput transfer in and out of the all-flash platform, sized so staging data never becomes the experiment.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 5: Bring your stack -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Analytics Trend in Square SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="2.5" stroke="#33D4F4" stroke-width="1.4" />
+                    <path d="M5.8 12.6L8.6 9.6L11.1 11.6L14.2 7.6" stroke="#33D4F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Bring your stack
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    Container-first software environments. Run the exact image you built, with the system’s optimized libraries when you want them.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 6: Federated by design -->
+              <div class="flex items-start gap-[13px]">
+                <div class="w-[30px] h-[30px] rounded-[6px] bg-[#08121E] border border-[#15283E] flex items-center justify-center shrink-0 mt-0.5">
+                  <!-- Bar Chart in Square SVG Icon -->
+                  <svg class="w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2.8" y="2.8" width="14.4" height="14.4" rx="2.5" stroke="#33D4F4" stroke-width="1.4" />
+                    <path d="M6.8 13.6V10.4M10 13.6V6.8M13.2 13.6V8.8" stroke="#33D4F4" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-[14.5px] font-semibold text-white leading-snug mb-1">
+                    Federated by design
+                  </h3>
+                  <p class="text-[12px] leading-[1.58] text-nexus-muted font-normal">
+                    Work extends outward to national systems such as Delta and DeltaAI when a project outgrows a single machine.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Section Divider -->
+      <div class="w-full border-b border-[#111B29]"></div>
+    </section>
+
+    <!-- ===================================================================
+         F. ALLOCATIONS SECTION ("Get access to NEXUS")
+         =================================================================== -->
+    <section id="allocations" class="w-full bg-nexus-bg relative">
+      <div class="max-w-[1000px] mx-auto px-6 pt-[84px] sm:pt-[96px]">
+        <!-- Intro Header -->
+        <div class="max-w-[700px]">
+          <div class="text-nexus-cyan text-[13px] font-medium mb-[10px]">
+            Allocations
+          </div>
+          <h2 class="text-[32px] sm:text-[40px] font-semibold text-white tracking-[-0.015em] leading-[1.18] mb-[18px]">
+            Get access to NEXUS
+          </h2>
+          <p class="text-[15px] leading-[1.66] text-nexus-lead font-light mb-[16px]">
+            Nexus serves researchers and students nationwide, in partnership with the U.S. National Science Foundation, the ACCESS allocations ecosystem, and the National AI Research Resource (NAIRR) Pilot. Compute time goes to approved projects at no cost to the researcher.
+          </p>
+          <p class="text-[15px] leading-[1.66] text-nexus-lead font-light mb-[42px]">
+            Try out NEXUS with a trial allocation through NEXUS Quick Start or apply for a full allocation through ACCESS.
+          </p>
+        </div>
+
+        <!-- "New to NEXUS?" Callout Banner -->
+        <div class="quickstart-banner rounded-[14px] px-7 py-8 sm:px-[44px] sm:py-[40px] overflow-hidden border border-[#2CC2E2]/25 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+          <!-- Halftone dotted matrix overlays -->
+          <div class="quickstart-dots pointer-events-none absolute inset-0"></div>
+          <div class="quickstart-dots-dark pointer-events-none absolute inset-0"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
+            <div class="max-w-[535px]">
+              <h3 class="text-[24px] sm:text-[26px] font-bold text-[#030D14] tracking-[-0.01em] mb-[10px]">
+                New to NEXUS?
+              </h3>
+              <p class="text-[13.5px] sm:text-[14px] leading-[1.62] text-[#041923] font-normal">
+                Whether you're an experienced HPC user or new to HPC resources, NEXUS Quick Start can get you up and running with a trial allocation in minutes. Start here to get a taste of NEXUS and learn what you can do with access to this resource.
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <a
+                href="#quickstart"
+                data-external-label="NEXUS Quick Start Trial Allocation"
+                class="inline-flex items-center gap-2.5 bg-[#35D6F6] hover:bg-[#5EE1FA] text-[#031018] font-semibold text-[14.5px] sm:text-[15px] px-[22px] py-[13px] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.34)] transition-all whitespace-nowrap"
+              >
+                <span>Go to NEXUS Quick Start</span>
+                <svg class="w-[16px] h-[16px]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.2 8H12.8M12.8 8L8.8 4M12.8 8L8.8 12" stroke="#031018" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Full-Width Hairline Rule Behind Pathway Cards Top -->
+      <div class="w-full border-t border-[#0C1420] mt-[22px]"></div>
+
+      <!-- 3-Column Pathway Cards -->
+      <div class="max-w-[1000px] mx-auto px-6 pt-[20px]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-[20px]">
+          <!-- Card 1: Researchers -->
+          <article class="pathway-card bg-nexus-card border border-nexus-cardBorder rounded-[12px] p-[26px] sm:p-[28px] flex flex-col justify-between">
+            <div>
+              <!-- Microscope Outline SVG Icon -->
+              <div class="h-[30px] flex items-center mb-[16px]">
+                <svg class="w-[26px] h-[26px]" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M11.5 5.5L14.5 3.8L18.2 10.2L15.2 11.9L11.5 5.5Z" stroke="#33D4F4" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M16.8 11.1C19.8 12.6 21.5 15.8 20.8 19.2C20.2 22 17.7 23.8 14.6 23.8" stroke="#33D4F4" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M9.2 16.5H16.8" stroke="#33D4F4" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M6.5 23.8H21.5" stroke="#33D4F4" stroke-width="1.7" stroke-linecap="round" />
+                  <circle cx="13.5" cy="13.2" r="1.6" stroke="#33D4F4" stroke-width="1.4" />
+                </svg>
+              </div>
+              <h3 class="text-[19px] font-semibold text-white mb-[10px]">
+                Researchers
+              </h3>
+              <p class="text-[12.5px] leading-[1.62] text-[#98A4B5] mb-[24px]">
+                Ready to dive in with a full NEXUS allocation? Apply for a new allocation through ACCESS or utilize credits you already have. Processing for full allocation applications may require several days.
+              </p>
+            </div>
+            <div>
+              <a
+                href="#access-allocation"
+                data-external-label="ACCESS Allocations Portal — Request NEXUS Credits"
+                class="inline-flex items-center justify-center bg-nexus-cyan hover:bg-nexus-cyanHover text-[#031018] font-semibold text-[12px] px-[14px] py-[9px] rounded-[6px] transition-colors"
+              >
+                Request an allocation through ACCESS
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Students -->
+          <article class="pathway-card bg-nexus-card border border-nexus-cardBorder rounded-[12px] p-[26px] sm:p-[28px] flex flex-col justify-between">
+            <div>
+              <!-- Graduation Cap Outline SVG Icon -->
+              <div class="h-[30px] flex items-center mb-[16px]">
+                <svg class="w-[28px] h-[28px]" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.5 11.2L14 6.2L24.5 11.2L14 16.2L3.5 11.2Z" stroke="#33D4F4" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M21.2 12.8V18.6C21.2 20.4 18 22 14 22C10 22 6.8 20.4 6.8 18.6V12.8" stroke="#33D4F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M24.2 11.4V17.5" stroke="#33D4F4" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="text-[19px] font-semibold text-white mb-[10px]">
+                Students
+              </h3>
+              <p class="text-[12.5px] leading-[1.62] text-[#98A4B5] mb-[24px]">
+                Did you know students, TAs, instructors, and faculty members can all access NEXUS free of charge? Learn how to apply for your first project through ACCESS to get started using NEXUS.
+              </p>
+            </div>
+            <div>
+              <a
+                href="#access-students"
+                data-external-label="ACCESS Student & Classroom Allocations Guide"
+                class="inline-flex items-center justify-center bg-nexus-btnDark hover:bg-nexus-btnHover border border-nexus-btnBorder text-white font-medium text-[12px] px-[14px] py-[9px] rounded-[6px] transition-colors"
+              >
+                Learn about ACCESS for students
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Georgia Tech -->
+          <article class="pathway-card bg-nexus-card border border-nexus-cardBorder rounded-[12px] p-[26px] sm:p-[28px] flex flex-col justify-between">
+            <div>
+              <!-- Mini Gold GT Monogram + White Georgia Tech SVG -->
+              <div class="h-[30px] flex items-center mb-[16px]">
+                <svg class="h-[28px] w-auto" viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M21.5 2.5C14.2 2.5 9 7 9 13.2C9 19.4 14.1 23.8 21.3 23.8C26.3 23.8 30.2 21.8 31.9 18.4V11.9H20.9V15.6H26.8C25.9 18.2 24 19.6 21.2 19.6C16.9 19.6 14.2 16.9 14.2 13.1C14.2 9.3 16.9 6.8 21.4 6.8C24.1 6.8 26.2 7.9 27.3 9.7L31.7 7.6C29.8 4.4 26.2 2.5 21.5 2.5Z"
+                    fill="#B3A369"
+                  />
+                  <path
+                    d="M28 7.6H47.6V12.7H44.2V11H39.8V21H42V23.8H33.4V21H35.5V11H31.4V12.7H28V7.6Z"
+                    fill="#B3A369"
+                  />
+                  <text x="28" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Libre Baskerville, Georgia, serif" font-weight="700" font-size="7.8">Georgia</text>
+                  <text x="28" y="41.5" text-anchor="middle" fill="#FFFFFF" font-family="Libre Baskerville, Georgia, serif" font-weight="700" font-size="7.8">Tech</text>
+                </svg>
+              </div>
+              <h3 class="text-[19px] font-semibold text-white mb-[10px]">
+                Georgia Tech
+              </h3>
+              <p class="text-[12.5px] leading-[1.62] text-[#98A4B5] mb-[24px]">
+                Georgia Tech students, faculty, and staff have additional options for accessing NEXUS. Learn more on Georgia Tech’s NEXUS guide.
+              </p>
+            </div>
+            <div>
+              <a
+                href="#gt-nexus-guide"
+                data-external-label="Georgia Tech Campus NEXUS Access Guide (PACE)"
+                class="inline-flex items-center justify-center bg-nexus-btnDark hover:bg-nexus-btnHover border border-nexus-btnBorder text-white font-medium text-[12px] px-[14px] py-[9px] rounded-[6px] transition-colors"
+              >
+                NEXUS for Georgia Tech
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         G. BOTTOM 3D NETWORK GLOBE HORIZON SECTION
+         =================================================================== -->
+    <section aria-label="Global Research Network Visualization" class="w-full h-[310px] sm:h-[380px] mt-[44px] sm:mt-[56px] relative overflow-hidden bg-nexus-bg">
+      <canvas id="globeCanvas" class="visual-canvas"></canvas>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       H. OFFICIAL GEORGIA TECH GOLD INSTITUTIONAL FOOTER
+       ===================================================================== -->
+  <footer class="w-full bg-nexus-gtGold border-t-[3px] border-nexus-gtGoldBorder text-[#1E1E1E] font-roboto pt-[34px] pb-[44px] px-6">
+    <div class="max-w-[1040px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6">
+      <!-- Column 1: Address, Phone, Campus Map -->
+      <div class="lg:col-span-3 border-l border-black/25 pl-4">
+        <h2 class="font-bold text-[12.5px] text-[#1A1A1A] mb-1.5">
+          Georgia Institute of Technology
+        </h2>
+        <address class="not-italic text-[12px] leading-[1.55] text-[#222222] mb-2.5">
+          North Avenue<br />
+          Atlanta, GA 30332
+        </address>
+
+        <div class="space-y-1.5">
+          <a
+            href="tel:+14048942000"
+            class="flex items-center gap-1.5 text-[12px] font-bold text-[#1A1A1A] hover:underline"
+          >
+            <!-- Telephone Icon -->
+            <svg class="w-[12px] h-[12px] shrink-0" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3.6 1.8C3.2 1.8 2.8 2 2.5 2.3L1.5 3.3C1 3.8 0.9 4.6 1.2 5.3C2.7 9 5.7 12 9.4 13.5C10.1 13.8 10.9 13.7 11.4 13.2L12.4 12.2C13 11.6 13 10.7 12.4 10.1L10.7 8.4C10.1 7.8 9.2 7.8 8.6 8.4L7.9 9.1C6.5 8.3 5.4 7.2 4.6 5.8L5.3 5.1C5.9 4.5 5.9 3.6 5.3 3L3.6 1.8Z" />
+            </svg>
+            <span>+1 404.894.2000</span>
+          </a>
+
+          <a
+            href="#campus-map"
+            data-external-label="Georgia Tech Interactive Campus Map (map.gatech.edu)"
+            class="flex items-center gap-1.5 text-[12px] font-bold text-[#1A1A1A] hover:underline"
+          >
+            <!-- Map Pin Icon -->
+            <svg class="w-[12px] h-[12px] shrink-0" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 1.3C5.1 1.3 2.8 3.6 2.8 6.5C2.8 10.3 8 14.7 8 14.7C8 14.7 13.2 10.3 13.2 6.5C13.2 3.6 10.9 1.3 8 1.3ZM8 8.4C6.9 8.4 6.1 7.5 6.1 6.5C6.1 5.4 6.9 4.6 8 4.6C9.1 4.6 9.9 5.4 9.9 6.5C9.9 7.5 9.1 8.4 8 8.4Z" />
+            </svg>
+            <span>Campus Map</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: General Links -->
+      <div class="lg:col-span-2 border-l border-black/25 pl-4">
+        <h2 class="font-bold text-[12.5px] text-[#1A1A1A] mb-1.5">
+          General
+        </h2>
+        <ul class="space-y-1 text-[12px] text-[#1F1F1F]">
+          <li><a href="#directory" data-external-label="Georgia Tech Directory" class="hover:underline">Directory</a></li>
+          <li><a href="#employment" data-external-label="Georgia Tech Careers & Employment" class="hover:underline">Employment</a></li>
+          <li><a href="#emergency" data-external-label="Georgia Tech Emergency Information" class="hover:underline">Emergency Information</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Legal Links -->
+      <div class="lg:col-span-4 border-l border-black/25 pl-4">
+        <h2 class="font-bold text-[12.5px] text-[#1A1A1A] mb-1.5">
+          Legal
+        </h2>
+        <ul class="space-y-1 text-[12px] leading-[1.45] text-[#1F1F1F]">
+          <li><a href="#legal-privacy" data-external-label="Legal & Privacy Information" class="hover:underline">Legal &amp; Privacy Information</a></li>
+          <li><a href="#human-trafficking" data-external-label="Human Trafficking Notice" class="hover:underline">Human Trafficking Notice</a></li>
+          <li><a href="#title-ix" data-external-label="Title IX/Sexual Misconduct" class="hover:underline">Title IX/Sexual Misconduct</a></li>
+          <li><a href="#hazing" data-external-label="Hazing Public Disclosures" class="hover:underline">Hazing Public Disclosures</a></li>
+          <li><a href="#accessibility" data-external-label="Accessibility Information" class="hover:underline">Accessibility</a></li>
+          <li><a href="#accountability" data-external-label="Accountability Reports" class="hover:underline">Accountability</a></li>
+          <li><a href="#accreditation" data-external-label="Accreditation Details" class="hover:underline">Accreditation</a></li>
+          <li><a href="#equal-opportunity" data-external-label="Equal Opportunity, Nondiscrimination, and Anti-Harassment Policy" class="hover:underline">Equal Opportunity, Nondiscrimination, and Anti-Harassment Policy</a></li>
+          <li><a href="#free-speech" data-external-label="Report Free Speech and Censorship Concerns" class="hover:underline">Report Free Speech and Censorship Concerns</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Institutional Lockup, Copyright, GT Login -->
+      <div class="lg:col-span-3 pl-0 lg:pl-2">
+        <div class="flex items-center gap-2.5">
+          <!-- White GT Monogram -->
+          <svg class="h-[26px] w-auto shrink-0" viewBox="0 0 74 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M25.6 5.5C13.4 5.5 4.5 13.3 4.5 23.6C4.5 34.1 13.2 41.5 25.4 41.5C33.8 41.5 40.3 38.1 43.2 32.3V21.4H24.6V27.6H34.5C33.1 31.9 29.8 34.3 25.1 34.3C17.8 34.3 13.3 29.8 13.3 23.5C13.3 17.1 17.9 12.7 25.3 12.7C29.9 12.7 33.4 14.5 35.2 17.6L42.8 14.2C39.6 8.6 33.5 5.5 25.6 5.5Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M36.5 14.2H69.5V22.8H63.8V19.9H56.4V36.8H60.2V41.5H45.6V36.8H49.2V19.9H42.2V22.8H36.5V14.2Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <div class="text-white font-roboto font-bold text-[13.5px] leading-[1.15]">
+            Georgia Institute<br />
+            of Technology
+          </div>
+        </div>
+
+        <p class="text-[11px] text-[#282828] mt-3 mb-2.5">
+          &copy; 2026 Georgia Institute of Technology
+        </p>
+
+        <a
+          href="#gt-login"
+          data-external-label="Georgia Tech Single Sign-On (GT LOGIN)"
+          class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.02em] text-[#1A1A1A] hover:underline"
+        >
+          <!-- Sign-in Arrow Bracket Icon -->
+          <svg class="w-[12px] h-[12px]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9.5 2.5H12.8C13.35 2.5 13.8 2.95 13.8 3.5V12.5C13.8 13.05 13.35 13.5 12.8 13.5H9.5" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M2.2 8H10.2M10.2 8L7.2 5M10.2 8L7.2 11" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>GT LOGIN</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       NON-INTRUSIVE TOAST FOR EXTERNAL PORTAL LINKS IN STATIC PREVIEW
+       ===================================================================== -->
+  <div
+    id="nexusToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#0B1523]/95 backdrop-blur-md border border-nexus-cyan/40 text-white px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 opacity-0 translate-y-3 pointer-events-none"
+  >
+    <div class="flex items-start gap-3">
+      <span class="w-2 h-2 rounded-full bg-nexus-cyan mt-1.5 shrink-0"></span>
+      <div class="text-[12.5px] leading-snug">
+        <div class="font-semibold text-nexus-cyan mb-0.5">NEXUS Navigation</div>
+        <div id="nexusToastMsg" class="text-[#C8D2E1]">Opening destination...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: HIGH-DPI 3D CANVAS VISUALIZATIONS & INTERACTIVITY
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /**
+       * Helper: Configures a canvas for crisp Retina / devicePixelRatio rendering
+       * and returns its CSS pixel dimensions.
+       */
+      function setupHiDPICanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(1, Math.floor(rect.width));
+        const height = Math.max(1, Math.floor(rect.height));
+        if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, width, height };
+      }
+
+      /* ===================================================================
+         1. HERO 3D PARTICLE CONSTELLATION MESH WAVE
+            Left vivid chartreuse/lime glow + bokeh -> Right cyan/white mesh
+         =================================================================== */
+      function initHeroWave() {
+        const canvas = document.getElementById('heroWaveCanvas');
+        if (!canvas) return;
+
+        const cols = 38;
+        const rows = 13;
+        const jitterX = [];
+        const jitterZ = [];
+
+        // Deterministic organic jitter so triangles look like an authentic constellation
+        let seed = 42;
+        function rand() {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          return seed / 4294967296;
+        }
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            jitterX.push((rand() - 0.5) * 0.58);
+            jitterZ.push((rand() - 0.5) * 0.58);
+          }
+        }
+
+        // Ambient soft bokeh particles concentrated on the left lime wave
+        const bokehOrbs = Array.from({ length: 28 }, () => ({
+          u: rand() * 0.58,
+          v: 0.35 + rand() * 0.5,
+          radius: 10 + rand() * 34,
+          alpha: 0.05 + rand() * 0.14,
+          phase: rand() * Math.PI * 2,
+          isWarm: rand() > 0.35
+        }));
+
+        function render(timeMs) {
+          const { ctx, width, height } = setupHiDPICanvas(canvas);
+          const t = timeMs * 0.00055;
+          ctx.clearRect(0, 0, width, height);
+
+          // Underlying volumetric lime-green glow on the left side
+          const leftGlow = ctx.createRadialGradient(
+            width * 0.16, height * 0.62, 10,
+            width * 0.20, height * 0.62, width * 0.42
+          );
+          leftGlow.addColorStop(0, 'rgba(175, 224, 34, 0.24)');
+          leftGlow.addColorStop(0.45, 'rgba(118, 168, 18, 0.11)');
+          leftGlow.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = leftGlow;
+          ctx.fillRect(0, 0, width, height);
+
+          // Subtle cyan ambient glow on the right crest
+          const rightGlow = ctx.createRadialGradient(
+            width * 0.78, height * 0.44, 10,
+            width * 0.78, height * 0.48, width * 0.34
+          );
+          rightGlow.addColorStop(0, 'rgba(51, 212, 244, 0.08)');
+          rightGlow.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = rightGlow;
+          ctx.fillRect(0, 0, width, height);
+
+          // Project 3D undulating grid points
+          const pts = new Array(rows * cols);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              const normX = (c + jitterX[idx]) / (cols - 1); // 0..1 left to right
+              const normZ = (r + jitterZ[idx]) / (rows - 1); // 0..1 back to front
+
+              // World coordinates
+              const wx = (normX - 0.5) * 2.55;
+              const wz = 1.15 + (1 - normZ) * 1.95;
+
+              // Sweeping ridge height matching screenshot (left mid-crest, center dip, right upper sweep)
+              const wave1 = Math.sin(normX * 5.2 - wz * 1.45 + t) * 0.21;
+              const wave2 = Math.cos(normX * 2.8 + wz * 1.9 - t * 0.7) * 0.14;
+              const slope = (normX - 0.42) * 0.34;
+              const wy = wave1 + wave2 - slope + 0.18;
+
+              // Perspective projection
+              const fov = 1.55;
+              const scale = fov / wz;
+              const sx = width * 0.5 + wx * width * 0.54 * scale;
+              const sy = height * 0.52 + wy * height * 0.56 * scale;
+
+              pts[idx] = { sx, sy, wz, normX, normZ };
+            }
+          }
+
+          // Helper for color blend from Lime (left) -> Ice Cyan / Crisp White (right)
+          function nodeColor(u, alpha) {
+            if (u < 0.38) {
+              return `rgba(197, 232, 43, ${alpha})`;
+            } else if (u < 0.56) {
+              const k = (u - 0.38) / 0.18;
+              const r = Math.round(197 + (165 - 197) * k);
+              const g = Math.round(232 + (238 - 232) * k);
+              const b = Math.round(43 + (248 - 43) * k);
+              return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+            return `rgba(210, 242, 255, ${alpha})`;
+          }
+
+          // Draw triangulated constellation edges
+          ctx.lineWidth = 0.75;
+          for (let r = 0; r < rows - 1; r++) {
+            for (let c = 0; c < cols - 1; c++) {
+              const p00 = pts[r * cols + c];
+              const p10 = pts[r * cols + (c + 1)];
+              const p01 = pts[(r + 1) * cols + c];
+              const p11 = pts[(r + 1) * cols + (c + 1)];
+
+              const depthFade = Math.max(0.08, Math.min(0.42, (3.1 - p00.wz) * 0.22));
+              const edgeFade = Math.sin(Math.min(1, Math.max(0, p00.normZ)) * Math.PI);
+              const lineAlpha = depthFade * (0.35 + 0.65 * edgeFade);
+
+              ctx.strokeStyle = nodeColor(p00.normX, lineAlpha * 0.62);
+              ctx.beginPath();
+              ctx.moveTo(p00.sx, p00.sy);
+              ctx.lineTo(p10.sx, p10.sy);
+              ctx.lineTo(p01.sx, p01.sy);
+              ctx.closePath();
+              ctx.stroke();
+
+              // Secondary diagonal for full triangulation
+              ctx.beginPath();
+              ctx.moveTo(p10.sx, p10.sy);
+              ctx.lineTo(p11.sx, p11.sy);
+              ctx.lineTo(p01.sx, p01.sy);
+              ctx.stroke();
+            }
+          }
+
+          // Soft bokeh orbs on the left chartreuse wave
+          for (const orb of bokehOrbs) {
+            const ox = orb.u * width;
+            const oy = (orb.v + Math.sin(t + orb.phase) * 0.03) * height;
+            const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, orb.radius);
+            if (orb.isWarm) {
+              g.addColorStop(0, `rgba(215, 245, 80, ${orb.alpha})`);
+              g.addColorStop(0.5, `rgba(155, 208, 25, ${orb.alpha * 0.45})`);
+              g.addColorStop(1, 'rgba(155, 208, 25, 0)');
+            } else {
+              g.addColorStop(0, `rgba(255, 215, 110, ${orb.alpha * 0.7})`);
+              g.addColorStop(1, 'rgba(255, 215, 110, 0)');
+            }
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(ox, oy, orb.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Draw glowing constellation vertices
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            const size = Math.max(1.1, (3.3 - p.wz) * 1.15);
+            const alpha = Math.max(0.2, Math.min(0.95, (3.2 - p.wz) * 0.48));
+
+            // Halo glow
+            const halo = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, size * 4.2);
+            if (p.normX < 0.46) {
+              halo.addColorStop(0, `rgba(220, 248, 95, ${alpha * 0.55})`);
+              halo.addColorStop(1, 'rgba(197, 232, 43, 0)');
+            } else {
+              halo.addColorStop(0, `rgba(120, 228, 255, ${alpha * 0.45})`);
+              halo.addColorStop(1, 'rgba(51, 212, 244, 0)');
+            }
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, size * 4.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crisp bright core
+            ctx.fillStyle = p.normX < 0.42 ? `rgba(242, 255, 185, ${alpha})` : `rgba(245, 252, 255, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, size * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Top & bottom soft vignette fade into #02060D
+          const topFade = ctx.createLinearGradient(0, 0, 0, height * 0.24);
+          topFade.addColorStop(0, '#02060D');
+          topFade.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = topFade;
+          ctx.fillRect(0, 0, width, height * 0.24);
+
+          const bottomFade = ctx.createLinearGradient(0, height * 0.78, 0, height);
+          bottomFade.addColorStop(0, 'rgba(2, 6, 13, 0)');
+          bottomFade.addColorStop(1, '#02060D');
+          ctx.fillStyle = bottomFade;
+          ctx.fillRect(0, height * 0.78, width, height * 0.22);
+        }
+
+        return render;
+      }
+
+      /* ===================================================================
+         2. PLATFORM PART 1: 3D WIREFRAME HPC SERVER RACKS ILLUSTRATION
+            2-point architectural perspective in glowing lime-chartreuse
+         =================================================================== */
+      function initServerRacks() {
+        const canvas = document.getElementById('serverRacksCanvas');
+        if (!canvas) return;
+
+        function render(timeMs) {
+          const { ctx, width, height } = setupHiDPICanvas(canvas);
+          const pulse = 0.92 + Math.sin(timeMs * 0.0015) * 0.08;
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width * 0.56;
+          const cy = height * 0.48;
+
+          // Ambient lime-olive radial glow behind the racks
+          const glow = ctx.createRadialGradient(cx, cy * 0.95, 10, cx, cy, Math.min(width, height) * 0.54);
+          glow.addColorStop(0, `rgba(175, 214, 34, ${0.24 * pulse})`);
+          glow.addColorStop(0.48, 'rgba(116, 148, 18, 0.10)');
+          glow.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+
+          // 3D Camera & 2-Point Perspective Projection
+          const yaw = -0.58; // Rotate so front row recedes left, side recedes right
+          const pitch = 0.04;
+          const cosY = Math.cos(yaw);
+          const sinY = Math.sin(yaw);
+          const cosP = Math.cos(pitch);
+          const sinP = Math.sin(pitch);
+
+          const scaleFactor = Math.min(width, height * 1.35) * 0.68;
+
+          function project(x, y, z) {
+            // Rotate Y
+            const rx = x * cosY - z * sinY;
+            const rz = x * sinY + z * cosY;
+            // Rotate X
+            const ry = y * cosP - rz * sinP;
+            const fz = y * sinP + rz * cosP + 4.45;
+            const p = 1.95 / Math.max(0.5, fz);
+            return {
+              x: cx + rx * scaleFactor * p,
+              y: cy - ry * scaleFactor * p,
+              depth: fz
+            };
+          }
+
+          function drawLine3D(p1, p2, strokeStyle, lineWidth) {
+            const a = project(p1[0], p1[1], p1[2]);
+            const b = project(p2[0], p2[1], p2[2]);
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+
+          function fillQuad3D(q1, q2, q3, q4, fillStyle) {
+            const a = project(q1[0], q1[1], q1[2]);
+            const b = project(q2[0], q2[1], q2[2]);
+            const c = project(q3[0], q3[1], q3[2]);
+            const d = project(q4[0], q4[1], q4[2]);
+            ctx.fillStyle = fillStyle;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineTo(c.x, c.y);
+            ctx.lineTo(d.x, d.y);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Draws an individual HPC server cabinet at (ox, oy, oz) with dimensions (w, h, d)
+          function drawServerCabinet(ox, oy, oz, w, h, d, brightness) {
+            const x0 = ox;
+            const x1 = ox + w;
+            const y0 = oy;
+            const y1 = oy + h;
+            const z0 = oz;
+            const z1 = oz + d;
+
+            // Semi-translucent dark olive cabinet body panels for depth occlusion
+            fillQuad3D(
+              [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+              `rgba(26, 36, 8, ${0.46 * brightness})`
+            );
+            fillQuad3D(
+              [x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0],
+              `rgba(18, 26, 6, ${0.42 * brightness})`
+            );
+
+            const frameAlpha = 0.72 * brightness;
+            const innerAlpha = 0.28 * brightness;
+            const frameColor = `rgba(197, 232, 43, ${frameAlpha})`;
+            const subtleColor = `rgba(176, 214, 36, ${innerAlpha})`;
+
+            // Outer 12 wireframe edges of the cabinet
+            const corners = [
+              [[x0, y0, z0], [x1, y0, z0]], [[x1, y0, z0], [x1, y1, z0]],
+              [[x1, y1, z0], [x0, y1, z0]], [[x0, y1, z0], [x0, y0, z0]],
+              [[x0, y0, z1], [x1, y0, z1]], [[x1, y0, z1], [x1, y1, z1]],
+              [[x1, y1, z1], [x0, y1, z1]], [[x0, y1, z1], [x0, y0, z1]],
+              [[x0, y0, z0], [x0, y0, z1]], [[x1, y0, z0], [x1, y0, z1]],
+              [[x1, y1, z0], [x1, y1, z1]], [[x0, y1, z0], [x0, y1, z1]]
+            ];
+            for (const [p1, p2] of corners) {
+              drawLine3D(p1, p2, frameColor, 1.0);
+            }
+
+            // Internal vertical mounting rails on front face
+            const railL = x0 + w * 0.1;
+            const railR = x1 - w * 0.1;
+            drawLine3D([railL, y0 + 0.04, z0], [railL, y1 - 0.04, z0], subtleColor, 0.75);
+            drawLine3D([railR, y0 + 0.04, z0], [railR, y1 - 0.04, z0], subtleColor, 0.75);
+
+            // Center vertical mesh seam on front door
+            const midX = (x0 + x1) * 0.5;
+            drawLine3D([midX, y0 + 0.03, z0], [midX, y1 - 0.03, z0], `rgba(197, 232, 43, ${0.22 * brightness})`, 0.6);
+
+            // Dense 1U/2U horizontal server blade slots & chassis dividers
+            const slots = 22;
+            for (let s = 1; s < slots; s++) {
+              const sy = y0 + (h * s) / slots;
+              const isChassisBoundary = s % 3 === 0;
+              drawLine3D(
+                [x0 + 0.03, sy, z0],
+                [x1 - 0.03, sy, z0],
+                isChassisBoundary
+                  ? `rgba(205, 238, 60, ${0.45 * brightness})`
+                  : `rgba(165, 202, 30, ${0.18 * brightness})`,
+                isChassisBoundary ? 0.85 : 0.5
+              );
+
+              // Side panel horizontal louvers / cable trays
+              if (s % 2 === 0) {
+                drawLine3D(
+                  [x1, sy, z0 + 0.03],
+                  [x1, sy, z1 - 0.03],
+                  `rgba(175, 212, 35, ${0.22 * brightness})`,
+                  0.55
+                );
+              }
+
+              // Subtle glowing status LEDs on select GPU nodes
+              if (isChassisBoundary && brightness > 0.55) {
+                const ledPos = project(railL + 0.03, sy - 0.02, z0);
+                ctx.fillStyle = `rgba(225, 255, 110, ${0.75 * brightness * pulse})`;
+                ctx.beginPath();
+                ctx.arc(ledPos.x, ledPos.y, 1.15, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // Diagonal structural cross-brace inside side panel
+            drawLine3D([x1, y0 + 0.08, z0 + 0.05], [x1, y1 - 0.08, z1 - 0.05], `rgba(197, 232, 43, ${0.16 * brightness})`, 0.55);
+            drawLine3D([x1, y1 - 0.08, z0 + 0.05], [x1, y0 + 0.08, z1 - 0.05], `rgba(197, 232, 43, ${0.16 * brightness})`, 0.55);
+          }
+
+          // Back/Right secondary aisle of HPC racks (drawn first for back-to-front painter's order)
+          const rackW = 0.44;
+          const rackH = 1.68;
+          const rackD = 0.54;
+
+          for (let i = 3; i >= 0; i--) {
+            const xPos = -1.35 + i * (rackW + 0.025);
+            const distFade = Math.max(0.28, 0.68 - Math.abs(i - 2.4) * 0.14);
+            drawServerCabinet(xPos, -0.82, 0.82, rackW, rackH, rackD, distFade);
+          }
+
+          // Foreground primary aisle of 5 tall HPC racks (leftmost to closest front-right rack)
+          for (let i = 0; i < 5; i++) {
+            const xPos = -1.82 + i * (rackW + 0.025);
+            // Closest rack (i = 4) glows brightest, left racks taper gracefully into dark space
+            const brightness = 0.34 + (i / 4) * 0.66;
+            drawServerCabinet(xPos, -0.86, -0.35, rackW, rackH, rackD, brightness);
+          }
+
+          // Bottom & outer dark vignette so racks emerge organically from #02060D
+          const bottomMask = ctx.createLinearGradient(0, height * 0.68, 0, height);
+          bottomMask.addColorStop(0, 'rgba(2, 6, 13, 0)');
+          bottomMask.addColorStop(0.88, 'rgba(2, 6, 13, 0.92)');
+          bottomMask.addColorStop(1, '#02060D');
+          ctx.fillStyle = bottomMask;
+          ctx.fillRect(0, height * 0.68, width, height * 0.32);
+        }
+
+        return render;
+      }
+
+      /* ===================================================================
+         3. PLATFORM PART 2: CYAN HOLOGRAPHIC HUD WHEEL & COMPUTE STRATA
+         =================================================================== */
+      function initHudCompute() {
+        const canvas = document.getElementById('hudComputeCanvas');
+        if (!canvas) return;
+
+        function render(timeMs) {
+          const { ctx, width, height } = setupHiDPICanvas(canvas);
+          const t = timeMs * 0.00045;
+          ctx.clearRect(0, 0, width, height);
+
+          const wheelCx = width * 0.35;
+          const wheelCy = height * 0.53;
+          const baseR = Math.min(width, height) * 0.42;
+
+          // Deep sapphire-cyan atmospheric glow behind the HUD & compute blocks
+          const bgGlow = ctx.createRadialGradient(
+            width * 0.50, height * 0.50, 8,
+            width * 0.48, height * 0.50, Math.min(width, height) * 0.54
+          );
+          bgGlow.addColorStop(0, 'rgba(25, 165, 230, 0.32)');
+          bgGlow.addColorStop(0.45, 'rgba(10, 74, 138, 0.18)');
+          bgGlow.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = bgGlow;
+          ctx.fillRect(0, 0, width, height);
+
+          // 3D projection for tilted concentric HUD wheel rings
+          const tiltY = 0.84; // Y-axis rotation so wheel faces diagonally right-forward
+          const tiltX = 0.14;
+          const cosY = Math.cos(tiltY);
+          const sinY = Math.sin(tiltY);
+          const cosX = Math.cos(tiltX);
+          const sinX = Math.sin(tiltX);
+
+          function projectWheel(lx, ly, lz) {
+            const rx = lx * cosY + lz * sinY;
+            const rz = -lx * sinY + lz * cosY;
+            const ry = ly * cosX - rz * sinX;
+            const fz = ly * sinX + rz * cosX + 3.2;
+            const p = 2.4 / Math.max(0.6, fz);
+            return {
+              x: wheelCx + rx * baseR * p,
+              y: wheelCy + ry * baseR * p
+            };
+          }
+
+          // Draw a segmented 3D arc on plane z = depthOffset
+          function drawArc3D(radiusNorm, startAngle, endAngle, depthOffset, strokeStyle, lineWidth) {
+            const steps = Math.max(10, Math.ceil(Math.abs(endAngle - startAngle) * 20));
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+              const a = startAngle + ((endAngle - startAngle) * i) / steps;
+              const pt = projectWheel(Math.cos(a) * radiusNorm, Math.sin(a) * radiusNorm, depthOffset);
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+          }
+
+          // Draw a thick 3D HUD sector band between rInner and rOuter
+          function drawSector3D(rInner, rOuter, startAngle, endAngle, depthOffset, fillStyle) {
+            const steps = Math.max(8, Math.ceil(Math.abs(endAngle - startAngle) * 16));
+            ctx.fillStyle = fillStyle;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+              const a = startAngle + ((endAngle - startAngle) * i) / steps;
+              const pt = projectWheel(Math.cos(a) * rOuter, Math.sin(a) * rOuter, depthOffset);
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            for (let i = steps; i >= 0; i--) {
+              const a = startAngle + ((endAngle - startAngle) * i) / steps;
+              const pt = projectWheel(Math.cos(a) * rInner, Math.sin(a) * rInner, depthOffset);
+              ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Multiple depth planes creating a rich 3D holographic turbine/wheel
+          const ringLayers = [
+            { z: -0.28, rot: t * 0.5, alpha: 0.25 },
+            { z: -0.10, rot: -t * 0.7, alpha: 0.48 },
+            { z: 0.08, rot: t * 0.9, alpha: 0.78 },
+            { z: 0.24, rot: -t * 0.4, alpha: 0.55 }
+          ];
+
+          for (const layer of ringLayers) {
+            // Outer segmented tech blocks
+            const segCount = 18;
+            for (let s = 0; s < segCount; s++) {
+              if (s % 3 === 0) continue;
+              const a0 = layer.rot + (s / segCount) * Math.PI * 2;
+              const a1 = a0 + (Math.PI * 2) / (segCount * 1.45);
+              drawSector3D(0.86, 0.98, a0, a1, layer.z, `rgba(32, 164, 232, ${layer.alpha * 0.34})`);
+              drawArc3D(0.98, a0, a1, layer.z, `rgba(92, 224, 250, ${layer.alpha * 0.75})`, 1.1);
+            }
+
+            // Mid turbine ring sectors
+            const midSegs = 12;
+            for (let s = 0; s < midSegs; s++) {
+              const a0 = -layer.rot * 0.8 + (s / midSegs) * Math.PI * 2;
+              const a1 = a0 + 0.34;
+              drawSector3D(0.56, 0.74, a0, a1, layer.z, `rgba(18, 125, 198, ${layer.alpha * 0.32})`);
+              drawArc3D(0.74, a0, a1, layer.z, `rgba(51, 212, 244, ${layer.alpha * 0.65})`, 0.9);
+            }
+
+            // Inner core rings & radial tick spokes
+            drawArc3D(0.42, 0, Math.PI * 2, layer.z, `rgba(80, 215, 250, ${layer.alpha * 0.55})`, 1.0);
+            drawArc3D(0.24, 0, Math.PI * 2, layer.z, `rgba(185, 242, 255, ${layer.alpha * 0.65})`, 1.15);
+
+            const ticks = 36;
+            for (let k = 0; k < ticks; k++) {
+              const ang = layer.rot * 0.4 + (k / ticks) * Math.PI * 2;
+              const pIn = projectWheel(Math.cos(ang) * 0.77, Math.sin(ang) * 0.77, layer.z);
+              const pOut = projectWheel(Math.cos(ang) * 0.83, Math.sin(ang) * 0.83, layer.z);
+              ctx.strokeStyle = `rgba(120, 226, 255, ${layer.alpha * 0.45})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(pIn.x, pIn.y);
+              ctx.lineTo(pOut.x, pOut.y);
+              ctx.stroke();
+            }
+          }
+
+          // Floating Translucent Cyan/White Compute Blocks & Horizontal Light Strata on the Right
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          const strata = [
+            { x: 0.44, y: 0.41, w: 0.32, h: 0.065, alpha: 0.34, border: 0.65 },
+            { x: 0.52, y: 0.36, w: 0.24, h: 0.055, alpha: 0.22, border: 0.48 },
+            { x: 0.48, y: 0.47, w: 0.36, h: 0.075, alpha: 0.38, border: 0.75 },
+            { x: 0.39, y: 0.45, w: 0.22, h: 0.048, alpha: 0.28, border: 0.55 },
+            { x: 0.57, y: 0.53, w: 0.29, h: 0.058, alpha: 0.26, border: 0.55 },
+            { x: 0.45, y: 0.56, w: 0.24, h: 0.045, alpha: 0.18, border: 0.40 },
+            { x: 0.63, y: 0.43, w: 0.23, h: 0.052, alpha: 0.24, border: 0.52 }
+          ];
+
+          strata.forEach((b, idx) => {
+            const driftX = Math.sin(t * 1.4 + idx * 1.1) * 3.5;
+            const bx = b.x * width + driftX;
+            const by = b.y * height;
+            const bw = b.w * width;
+            const bh = b.h * height;
+
+            const grad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+            grad.addColorStop(0, `rgba(210, 248, 255, ${b.alpha})`);
+            grad.addColorStop(0.55, `rgba(51, 212, 244, ${b.alpha * 0.65})`);
+            grad.addColorStop(1, 'rgba(14, 98, 168, 0.04)');
+
+            ctx.fillStyle = grad;
+            ctx.fillRect(bx, by, bw, bh);
+
+            ctx.strokeStyle = `rgba(185, 245, 255, ${b.border * 0.45})`;
+            ctx.lineWidth = 0.85;
+            ctx.strokeRect(bx, by, bw, bh);
+
+            // Bright horizontal leading-edge beam
+            ctx.strokeStyle = `rgba(255, 255, 255, ${b.border * 0.7})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(bx - 6, by);
+            ctx.lineTo(bx + bw * 0.65, by);
+            ctx.stroke();
+          });
+
+          // Core bright energy flare where HUD center feeds into the compute strata
+          const coreFlare = ctx.createRadialGradient(
+            width * 0.56, height * 0.47, 2,
+            width * 0.56, height * 0.47, width * 0.24
+          );
+          coreFlare.addColorStop(0, 'rgba(235, 252, 255, 0.52)');
+          coreFlare.addColorStop(0.35, 'rgba(51, 212, 244, 0.22)');
+          coreFlare.addColorStop(1, 'rgba(51, 212, 244, 0)');
+          ctx.fillStyle = coreFlare;
+          ctx.fillRect(width * 0.28, height * 0.2, width * 0.6, height * 0.55);
+
+          // Crisp horizontal data stream rays & tiny circuit nodes
+          for (let r = 0; r < 14; r++) {
+            const ry = height * (0.31 + (r / 14) * 0.36);
+            const rxStart = width * (0.32 + ((r * 37) % 28) * 0.01);
+            const rLen = width * (0.14 + ((r * 19) % 24) * 0.012);
+            const lineGrad = ctx.createLinearGradient(rxStart, ry, rxStart + rLen, ry);
+            lineGrad.addColorStop(0, 'rgba(51, 212, 244, 0)');
+            lineGrad.addColorStop(0.5, 'rgba(180, 245, 255, 0.42)');
+            lineGrad.addColorStop(1, 'rgba(51, 212, 244, 0)');
+            ctx.strokeStyle = lineGrad;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(rxStart, ry);
+            ctx.lineTo(rxStart + rLen, ry);
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        return render;
+      }
+
+      /* ===================================================================
+         4. BOTTOM 3D NETWORK GLOBE HORIZON
+            Golden-lime continent city lights + 3D geodesic constellation mesh
+         =================================================================== */
+      function initNetworkGlobe() {
+        const canvas = document.getElementById('globeCanvas');
+        if (!canvas) return;
+
+        // Simplified [lon, lat] continent outlines for realistic golden city-light landmasses
+        const continentPolys = [
+          // North America & Central America
+          [
+            [-165, 64], [-140, 69], [-125, 70], [-95, 72], [-78, 63], [-64, 60],
+            [-55, 48], [-68, 44], [-75, 38], [-81, 26], [-83, 30], [-90, 29],
+            [-97, 26], [-96, 19], [-88, 21], [-84, 14], [-79, 9], [-85, 11],
+            [-94, 16], [-105, 20], [-112, 29], [-117, 33], [-123, 38], [-124, 48],
+            [-135, 57], [-152, 60]
+          ],
+          // Northern South America
+          [
+            [-78, 9], [-72, 11], [-62, 10], [-50, 1], [-35, -6], [-38, -16],
+            [-48, -25], [-70, -24], [-76, -12], [-81, -4]
+          ],
+          // Greenland
+          [
+            [-54, 61], [-43, 60], [-22, 70], [-20, 80], [-46, 82], [-58, 75]
+          ],
+          // Europe & Iberian/Italian/Scandinavian Peninsulas
+          [
+            [-9, 37], [-9, 43], [-4, 48], [2, 51], [8, 55], [6, 61], [16, 68],
+            [28, 70], [38, 65], [42, 48], [29, 41], [23, 37], [15, 38], [12, 43],
+            [5, 43], [-1, 37]
+          ],
+          // UK & Ireland
+          [
+            [-10, 52], [-6, 58], [1, 53], [-5, 50]
+          ],
+          // North & West Africa
+          [
+            [-17, 15], [-16, 28], [-6, 35], [10, 37], [20, 32], [33, 31],
+            [42, 12], [12, 4], [-8, 5]
+          ],
+          // Cuba / Caribbean islands
+          [
+            [-84, 22], [-75, 20], [-77, 18], [-84, 20]
+          ]
+        ];
+
+        function pointInPoly(lon, lat, poly) {
+          let inside = false;
+          for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            const xi = poly[i][0], yi = poly[i][1];
+            const xj = poly[j][0], yj = poly[j][1];
+            const intersect =
+              yi > lat !== yj > lat &&
+              lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-9) + xi;
+            if (intersect) inside = !inside;
+          }
+          return inside;
+        }
+
+        function isLand(lon, lat) {
+          for (let i = 0; i < continentPolys.length; i++) {
+            if (pointInPoly(lon, lat, continentPolys[i])) return true;
+          }
+          return false;
+        }
+
+        // Precompute dense city-light land dots on the globe
+        const landDots = [];
+        for (let lat = -16; lat <= 78; lat += 1.65) {
+          const lonStep = 1.65 / Math.max(0.28, Math.cos((lat * Math.PI) / 180));
+          for (let lon = -168; lon <= 55; lon += lonStep) {
+            if (isLand(lon, lat)) {
+              const phi = (lat * Math.PI) / 180;
+              const lam = (lon * Math.PI) / 180;
+              landDots.push({
+                x: Math.cos(phi) * Math.sin(lam),
+                y: Math.sin(phi),
+                z: Math.cos(phi) * Math.cos(lam),
+                bright: 0.55 + ((Math.abs(Math.sin(lat * 12.9898 + lon * 78.233)) * 43758.5453) % 1) * 0.45
+              });
+            }
+          }
+        }
+
+        // Precompute Fibonacci-sphere geodesic constellation nodes & neighbor edges
+        const meshNodes = [];
+        const nodeCount = 290;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < nodeCount; i++) {
+          const y = 1 - (i / (nodeCount - 1)) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          meshNodes.push({
+            x: Math.cos(theta) * r,
+            y,
+            z: Math.sin(theta) * r
+          });
+        }
+
+        const meshEdges = [];
+        for (let i = 0; i < nodeCount; i++) {
+          for (let j = i + 1; j < nodeCount; j++) {
+            const dx = meshNodes[i].x - meshNodes[j].x;
+            const dy = meshNodes[i].y - meshNodes[j].y;
+            const dz = meshNodes[i].z - meshNodes[j].z;
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < 0.088) {
+              meshEdges.push([i, j]);
+            }
+          }
+        }
+
+        function render(timeMs) {
+          const { ctx, width, height } = setupHiDPICanvas(canvas);
+          ctx.clearRect(0, 0, width, height);
+
+          // Sphere geometry anchored below bottom center so upper hemisphere rises dramatically
+          const radius = Math.min(width * 0.45, 445);
+          const cx = width * 0.5;
+          const cy = height + radius * 0.34;
+
+          // Center rotation on North America & Atlantic/Europe (matching screenshot framing) + gentle drift
+          const baseLon = 0.68 + Math.sin(timeMs * 0.00012) * 0.08;
+          const tiltLat = 0.46; // Tilt North Pole slightly toward viewer
+          const cosLon = Math.cos(baseLon);
+          const sinLon = Math.sin(baseLon);
+          const cosTilt = Math.cos(tiltLat);
+          const sinTilt = Math.sin(tiltLat);
+
+          function rotate3D(pt, scaleR) {
+            // Rotate around Y (longitude)
+            const x1 = pt.x * cosLon + pt.z * sinLon;
+            const z1 = -pt.x * sinLon + pt.z * cosLon;
+            // Tilt around X (latitude)
+            const y2 = pt.y * cosTilt - z1 * sinTilt;
+            const z2 = pt.y * sinTilt + z1 * cosTilt;
+            return {
+              sx: cx + x1 * scaleR,
+              sy: cy - y2 * scaleR,
+              z: z2
+            };
+          }
+
+          // Outer cyan atmospheric aura behind the globe rim
+          const outerAura = ctx.createRadialGradient(cx, cy, radius * 0.84, cx, cy, radius * 1.15);
+          outerAura.addColorStop(0, 'rgba(30, 145, 225, 0)');
+          outerAura.addColorStop(0.55, 'rgba(42, 182, 240, 0.24)');
+          outerAura.addColorStop(0.76, 'rgba(51, 212, 244, 0.11)');
+          outerAura.addColorStop(1, 'rgba(2, 6, 13, 0)');
+          ctx.fillStyle = outerAura;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 1.15, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          // Deep ocean sphere interior with bright Fresnel atmospheric rim
+          const sphereFill = ctx.createRadialGradient(cx, cy - radius * 0.15, radius * 0.25, cx, cy, radius);
+          sphereFill.addColorStop(0, '#040B17');
+          sphereFill.addColorStop(0.74, '#061428');
+          sphereFill.addColorStop(0.94, '#0E355E');
+          sphereFill.addColorStop(1, '#3CCAF0');
+          ctx.fillStyle = sphereFill;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Render golden-chartreuse continent city-light dots
+          for (let i = 0; i < landDots.length; i++) {
+            const d = landDots[i];
+            const p = rotate3D(d, radius * 0.996);
+            if (p.z > 0.04 && p.sy < height + 4) {
+              const limbFade = Math.min(1, p.z * 1.65);
+              const alpha = limbFade * d.bright * 0.92;
+              ctx.fillStyle = d.bright > 0.8
+                ? `rgba(238, 242, 96, ${alpha})`
+                : `rgba(214, 198, 56, ${alpha * 0.85})`;
+              const dotR = p.z > 0.55 ? 1.35 : 1.05;
+              ctx.fillRect(p.sx - dotR * 0.5, p.sy - dotR * 0.5, dotR, dotR);
+            }
+          }
+
+          // Project geodesic constellation mesh slightly above the Earth surface
+          const meshRadius = radius * 1.012;
+          const projNodes = meshNodes.map((n) => rotate3D(n, meshRadius));
+
+          // Draw constellation edges
+          ctx.lineWidth = 0.7;
+          for (let i = 0; i < meshEdges.length; i++) {
+            const a = projNodes[meshEdges[i][0]];
+            const b = projNodes[meshEdges[i][1]];
+            if (a.z > -0.05 && b.z > -0.05 && (a.sy < height + 16 || b.sy < height + 16)) {
+              const avgZ = (a.z + b.z) * 0.5;
+              // Brighter crisp cyan-white arcs near the upper rim and center
+              const alpha = Math.max(0.08, Math.min(0.46, 0.16 + avgZ * 0.34));
+              ctx.strokeStyle = `rgba(185, 236, 255, ${alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+
+          // Draw glowing constellation vertices
+          for (let i = 0; i < projNodes.length; i++) {
+            const n = projNodes[i];
+            if (n.z > -0.03 && n.sy < height + 6) {
+              const alpha = Math.max(0.2, Math.min(0.92, 0.28 + n.z * 0.72));
+              ctx.fillStyle = `rgba(230, 250, 255, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(n.sx, n.sy, 1.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Crisp glowing cyan horizon arc highlight
+          ctx.strokeStyle = 'rgba(130, 228, 255, 0.42)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, Math.PI * 1.08, Math.PI * 1.92);
+          ctx.stroke();
+
+          // Smooth bottom shadow fade so globe blends cleanly right above the gold footer
+          const bottomFade = ctx.createLinearGradient(0, height * 0.74, 0, height);
+          bottomFade.addColorStop(0, 'rgba(2, 6, 13, 0)');
+          bottomFade.addColorStop(0.92, 'rgba(2, 6, 13, 0.94)');
+          bottomFade.addColorStop(1, '#02060D');
+          ctx.fillStyle = bottomFade;
+          ctx.fillRect(0, height * 0.74, width, height * 0.26);
+        }
+
+        return render;
+      }
+
+      /* ===================================================================
+         5. ANIMATION LOOP & RESIZE COORDINATOR
+         =================================================================== */
+      function startVisuals() {
+        const renderHero = initHeroWave();
+        const renderRacks = initServerRacks();
+        const renderHud = initHudCompute();
+        const renderGlobe = initNetworkGlobe();
+
+        function drawAll(now) {
+          if (renderHero) renderHero(now);
+          if (renderRacks) renderRacks(now);
+          if (renderHud) renderHud(now);
+          if (renderGlobe) renderGlobe(now);
+        }
+
+        // Initial draw
+        drawAll(performance.now());
+
+        if (!prefersReducedMotion) {
+          function loop(now) {
+            drawAll(now);
+            requestAnimationFrame(loop);
+          }
+          requestAnimationFrame(loop);
+        }
+
+        window.addEventListener('resize', () => {
+          drawAll(performance.now());
+        });
+      }
+
+      /* ===================================================================
+         6. EXTERNAL PORTAL LINK PREVIEW TOAST (NO ALERT() CALLS)
+         =================================================================== */
+      function initInteractiveLinks() {
+        const toast = document.getElementById('nexusToast');
+        const toastMsg = document.getElementById('nexusToastMsg');
+        let hideTimer = null;
+
+        document.querySelectorAll('[data-external-label]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const label = link.getAttribute('data-external-label');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = label;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+              toast.classList.remove('opacity-100', 'translate-y-0');
+              toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+          });
+        });
+      }
+
+      window.addEventListener('load', () => {
+        startVisuals();
+        initInteractiveLinks();
+      });
+    })();
+  </script>
+</body>
+</html>
